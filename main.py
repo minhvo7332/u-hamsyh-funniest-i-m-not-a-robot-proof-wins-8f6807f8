@@ -10,11 +10,15 @@ import os
 ENTRY = "I owe my dentist $214 because I flossed twice, lied about it, and cried when the hygienist found a popcorn kernel from 2019."
 
 
+def check_entry(entry: str) -> None:
+    """Gate self-check: 1-250 chars, single sentence, at most 25 words."""
+    assert 1 <= len(entry) <= 250, f"entry length {len(entry)} out of range"
+    assert entry.count(".") == 1 and entry.endswith("."), "entry must be one sentence"
+    assert len(entry.split()) <= 25, f"entry has {len(entry.split())} words"
+
+
 def main() -> None:
-    # Gate self-check: 1-250 chars, single sentence, at most 25 words.
-    assert 1 <= len(ENTRY) <= 250, f"entry length {len(ENTRY)} out of range"
-    assert ENTRY.count(".") == 1 and ENTRY.endswith("."), "entry must be one sentence"
-    assert len(ENTRY.split()) <= 25, f"entry has {len(ENTRY.split())} words"
+    check_entry(ENTRY)
 
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
